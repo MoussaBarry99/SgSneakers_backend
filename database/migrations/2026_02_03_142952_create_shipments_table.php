@@ -13,6 +13,14 @@ return new class extends Migration
     {
         Schema::create('shipments', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('order_id')->constrained()->cascadeOnDelete();
+            $table->string('carrier');
+            $table->string('tracking_number')->nullable()->index();
+            $table->enum('status',['pending','shipped','in_transit','delivered','returned'])->default('pending');
+            $table->decimal('amount',10,2);
+            $table->date('shipped_at')->nullable();
+            $table->date('delivered_at')->nullable();
+            $table->json('meta')->nullable();
             $table->timestamps();
         });
     }

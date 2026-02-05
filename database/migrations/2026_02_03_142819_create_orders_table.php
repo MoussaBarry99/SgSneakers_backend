@@ -13,6 +13,16 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('cart_id')->nullable()->constrained()->nullOnDelete();
+            $table->string('order_number')->unique();
+            $table->enum('status', ['pending','paid','processing','shipped','delivered','cancelled'])->default('pending');
+            $table->string('currency',3)->default('EUR');
+
+            $table->decimal('sub_total',10,2);
+            $table->decimal('shipping_total',10,2)->default(0);
+            $table->decimal('tax_total',10,2)->default(0);
+            $table->decimal('grand_total',10,2)->default(0);
+            $table->date('placed_at')->nullable();
             $table->timestamps();
         });
     }

@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('product_variants', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('color_id');
+            $table->string('sku')->unique();
+            $table->decimal('price',10,2);
+            $table->decimal('sale_price',10,2);
+            $table->boolean('is_active');
+            
             $table->timestamps();
         });
     }

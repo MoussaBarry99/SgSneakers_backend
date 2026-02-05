@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('stocks', function (Blueprint $table) {
             $table->id();
+            
+            $table->foreignId('product_variant_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('size_id')->constrained()->restrictOnDelete();
+
+            $table->unsignedInteger('quantity')->default(0);
             $table->timestamps();
+            $table->unique(['product_variant_id','size_id']);
+
         });
     }
 
