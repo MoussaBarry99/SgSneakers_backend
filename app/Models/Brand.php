@@ -6,5 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Brand extends Model
 {
-    //
+     public function products(): hasMany
+    {
+        return $this->hasMany(Product::class);
+    }
 }

@@ -7,4 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Adress extends Model
 {
     //
+    public function user() : belongsTo
+        {
+            return $this->belongsTo(User::class);
+        }
 }

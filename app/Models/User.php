@@ -20,9 +20,12 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'role',
         'password',
     ];
-
+    public function isAdmin(): bool{
+        return $this->role === 'admin';
+    }
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -45,4 +48,18 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function addresses() : hasMany
+        {
+            return $this->hasMany(Address::class);
+        }
+    public function cart() : hasMany
+        {
+            return $this->hasMany(Cart::class);
+        }
+    
+    public function order() : hasMany
+        {
+            return $this->hasMany(Order::class);
+        }
 }
